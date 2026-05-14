@@ -144,7 +144,7 @@ If nothing fits, carve a new block from the pool.
 
   - One important detail: the free list must be kept sorted by memory address. If blocks are inserted in random order, coalescing breaks, which we will get to later. Every new block is inserted into the list at the position matching its address, not prepended to the front.
 
-##Block Reuse
+## Block Reuse
 
 Once a block is freed, it does not disappear. It stays in the free list with `is_free` set to true, sitting in the pool waiting to be claimed again. The next time `mymalloc` is called, it walks the free list before touching any new pool memory. If it finds a block that is free and large enough, it takes it.
 
