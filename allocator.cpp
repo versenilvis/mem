@@ -78,7 +78,7 @@ void coalesce(bl* ptr) {
   }
 }
 
-void myfree(void* ptr) {
+void my_free(void* ptr) {
   if (!ptr) return;
   bl* meta = (bl*)ptr - 1;
   meta->is_free = true;
